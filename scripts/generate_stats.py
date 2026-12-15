@@ -3,6 +3,7 @@ when "show private contributions" is on). Needs only GITHUB_TOKEN; names no repo
 import json
 import os
 import sys
+import urllib.parse
 import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
@@ -146,6 +147,15 @@ def card(theme, owner, name, desc, footer):
 """
 
 
+def search(token, kind, q):
+    """Total hits from the search API (commits or issues) for query q."""
+    url = f"https://api.github.com/search/{kind}?per_page=1&q=" + urllib.parse.quote(q)
+    req = urllib.request.Request(url, headers={"Authorization": f"bearer {token}",
+                                               "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req) as resp:
+        return json.loads(resp.read().decode("utf-8"))["total_count"]
+
+
 def own_private(token):
     """Commits by USER in the last year per own private repo (needs a token that can read them)."""
     since = (date.today() - timedelta(days=365)).isoformat() + "T00:00:00Z"
@@ -182,10 +192,12 @@ if __name__ == "__main__":
     own = own_private(token)
     own_commits = sum(own.values())
     active = sum(1 for n in own.values() if n)
-    internal = max(0, cc["restrictedContributionsCount"] - own_commits)
+    since = (date.today() - timedelta(days=365)).isoformat()
+    brp_commits = search(token, "commits", f"author:{USER} author-date:>={since} org:brp")
+    brp_prs = search(token, "issues", f"author:{USER} created:>={since} org:brp is:pr")
     cards = {
         "card-brp": ("brp", "internt", "Kvalitetssäkring och produktarbete på BRP Systems.",
-                     f"{fmt(internal)} bidrag senaste året"),
+                     f"{fmt(brp_commits)} commits · {fmt(brp_prs)} pull requests senaste året"),
         "card-own": (USER, "privat", "Mina egna privata projekt.",
                      f"{active} aktiva repon · {fmt(own_commits)} commits senaste året"),
     }
