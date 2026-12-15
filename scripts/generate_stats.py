@@ -131,17 +131,22 @@ LOCK = ("M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 
         "c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z")
 
 
-def card(theme, owner, name, desc, footer):
+BOOK = ("M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8"
+        "a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"
+        "M5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z")
+
+
+def card(theme, owner, name, desc, footer, public=False):
     c = THEMES[theme]
     font = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="330" height="104" viewBox="0 0 330 104" role="img" aria-label="{owner} / {name}: {desc} {footer}">
 <rect x="0.5" y="0.5" width="329" height="103" rx="6" fill="{c['bg']}" stroke="{c['border']}"/>
-<path d="{LOCK}" transform="translate(16 15)" fill="{c['fg']}"/>
-<text x="40" y="28" font-family="{font}" font-size="14" font-weight="600" fill="{c['link']}">{owner} / {name}</text>
+<path d="{BOOK if public else LOCK}" transform="translate(16 15)" fill="{c['fg']}"/>
+<text x="40" y="28" font-family="{font}" font-size="14" font-weight="600" fill="{c['link']}">{name if public else owner + " / " + name}</text>
 <rect x="260.5" y="14.5" width="53" height="19" rx="9.5" fill="none" stroke="{c['border']}"/>
-<text x="287" y="28" font-family="{font}" font-size="12" font-weight="500" fill="{c['badge']}" text-anchor="middle">Private</text>
+<text x="287" y="28" font-family="{font}" font-size="12" font-weight="500" fill="{c['badge']}" text-anchor="middle">{"Public" if public else "Private"}</text>
 <text x="16" y="56" font-family="{font}" font-size="12" fill="{c['fg']}">{desc}</text>
-<circle cx="22" cy="82" r="6" fill="#2da44e"/>
+<circle cx="22" cy="82" r="6" fill="{"#3572A5" if public else "#2da44e"}"/>
 <text x="34" y="86" font-family="{font}" font-size="12" fill="{c['fg']}">{footer}</text>
 </svg>
 """
@@ -205,9 +210,12 @@ if __name__ == "__main__":
         left = card(theme, *cards["card-brp"])
         right = card(theme, *cards["card-own"])
         inner = lambda svg: svg[svg.index(">") + 1:svg.rindex("</svg>")]
-        both = (f'<svg xmlns="http://www.w3.org/2000/svg" width="672" height="104" viewBox="0 0 672 104" '
-                f'role="img" aria-label="brp / internt och {USER} / privat">'
-                f'<g>{inner(left)}</g><g transform="translate(342 0)">{inner(right)}</g></svg>\n')
+        public = card(theme, USER, USER, "Den här profilen och dess statistikkort.",
+                      "Python · uppdateras varje dag", public=True)
+        both = (f'<svg xmlns="http://www.w3.org/2000/svg" width="672" height="220" viewBox="0 0 672 220" '
+                f'role="img" aria-label="brp / internt, {USER} / privat och {USER}">'
+                f'<g>{inner(left)}</g><g transform="translate(342 0)">{inner(right)}</g>'
+                f'<g transform="translate(0 116)">{inner(public)}</g></svg>\n')
         f = OUT.with_name(f"cards-{theme}.svg")
         f.write_text(both, encoding="utf-8", newline="\n")
         print(f"Wrote {f}")
