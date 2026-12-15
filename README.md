@@ -14,8 +14,11 @@
 ### Där jag jobbar
 
 <a href="https://github.com/brp">
-  <img src="private-light.svg#gh-light-mode-only" width="440" alt="brp / privat arbete – bidrag i BRP Systems privata repon" />
-  <img src="private-dark.svg#gh-dark-mode-only" width="440" alt="brp / privat arbete – bidrag i BRP Systems privata repon" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="private-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="private-light.svg" />
+    <img src="private-light.svg" width="440" alt="brp / privat arbete – bidrag i BRP Systems privata repon" />
+  </picture>
 </a>
 
 ---
