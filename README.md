@@ -1,6 +1,6 @@
 ### Om mig
 
-**QA & Produktexpert** på **BRP Systems** – ser till att produkterna levererar värde på riktigt.
+**QA & produktexpert** på **BRP Systems** – ser till att produkterna levererar värde på riktigt.
 
 ---
 
@@ -26,8 +26,3 @@
 <p align="left">
   <img src="stats.svg?v=2" width="500" alt="GitHub-aktivitet senaste året, inklusive privata bidrag" />
 </p>
-
----
-
-### Kontakta mig
-* **E-post:** nalle.johansson@brpsystems.se
