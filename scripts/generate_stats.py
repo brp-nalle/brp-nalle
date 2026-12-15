@@ -86,7 +86,7 @@ def build(cc, theme="dark"):
 
     weeks = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]][-52:]
     peak = max(weeks) or 1
-    bar_w, gap, x0, base, h = 6, 2.5, 25, 215, 50
+    bar_w, gap, x0, base, h = 6, 2.5, 25, 182, 50
     bars = "".join(
         f'<rect x="{x0 + i * (bar_w + gap)}" y="{base - max(2, round(v / peak * h))}" '
         f'width="{bar_w}" height="{max(2, round(v / peak * h))}" rx="1.5" fill="{sc['bar']}" '
@@ -106,26 +106,25 @@ def build(cc, theme="dark"):
     for i, (label, value) in enumerate(rows):
         col, row = divmod(i, 3)
         x = 25 + col * 235
-        y = 70 + row * 26
+        y = 40 + row * 26
         text += (
             f'<text x="{x}" y="{y}" class="l">{label}</text>'
             f'<text x="{x + 205}" y="{y}" class="v" text-anchor="end">{value}</text>'
         )
 
     updated = date.today().isoformat()
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240" role="img" aria-label="GitHub-aktivitet för {USER}: {total} bidrag senaste året">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="500" height="210" viewBox="0 0 500 210" role="img" aria-label="GitHub-aktivitet för {USER}: {total} bidrag senaste året">
 <style>
 .t{{font:600 17px 'Segoe UI',Ubuntu,sans-serif;fill:{sc['title']}}}
 .l{{font:400 13px 'Segoe UI',Ubuntu,sans-serif;fill:{sc['label']}}}
 .v{{font:600 13px 'Segoe UI',Ubuntu,sans-serif;fill:{sc['value']}}}
 .s{{font:400 10px 'Segoe UI',Ubuntu,sans-serif;fill:{sc['small']}}}
 </style>
-<rect x="0.5" y="0.5" width="499" height="239" rx="6" fill="{sc['bg']}" stroke="{sc['border']}"/>
-<text x="25" y="36" class="t">GitHub-aktivitet – senaste året</text>
+<rect x="0.5" y="0.5" width="499" height="209" rx="6" fill="{sc['bg']}" stroke="{sc['border']}"/>
 {text}
-<text x="25" y="152" class="s">Bidrag per vecka</text>
+<text x="25" y="120" class="s">Bidrag per vecka</text>
 {bars}
-<text x="475" y="232" class="s" text-anchor="end">Uppdaterad {updated}</text>
+<text x="475" y="200" class="s" text-anchor="end">Uppdaterad {updated}</text>
 </svg>
 """
 
