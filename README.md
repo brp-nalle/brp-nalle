@@ -1,4 +1,4 @@
-### Nalle Johansson
+### Om mig
 
 **QA & Produktexpert** på **BRP Systems** – ser till att produkterna levererar värde på riktigt.
 
