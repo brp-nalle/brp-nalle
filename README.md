@@ -1,27 +1,17 @@
-### Tjena! Jag heter Nalle 👋
+### Nalle Johansson
 
-**QA & Produktexpert** på **BRP Systems** – brinner för kvalitetssäkring, smidiga användarflöden och att se till att produkten levererar värde på riktigt.
-
----
-
-### 🔍 Fokusområden
-* 🧪 **Kvalitetssäkring & Testning:** Utforskande testning, regressionstestning och verifiering av nya funktioner.
-* 🎯 **Produktexpertis:** Djup förståelse för affärslogik, kundflöden och hur systemet används i praktiken.
-* 🤝 **Bryggan mellan team & användare:** Kravanalys, felsökning och att fånga upp detaljer innan de blir problem i produktion.
+**QA & Produktexpert** på **BRP Systems** - arbetar med att att produkter levererar värde på riktigt.
 
 ---
 
-### 🛠️ Verktyg & Tekniker
-
-![Jira](https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+### Fokusområden
+* **Kvalitetssäkring & Testning:** 
+* **Produktexpertis:** Affärslogik, kundflöden och hur system används i praktiken.
+* **Bryggan mellan team & användare:** Kravanalys, felsökning, fånga upp detaljer innan de blir problem i produktion.
 
 ---
 
-### 📊 GitHub-aktivitet
+###  GitHub-aktivitet
 
 <p align="left">
   <img src="stats.svg" width="500" alt="GitHub-aktivitet senaste året, inklusive privata bidrag" />
@@ -29,6 +19,5 @@
 
 ---
 
-### 📫 Kontakta mig
-* 🌐 **Webb:** [brpsystems.se](https://www.brpsystems.se)
-* ✉️ **E-post:** nalle.johansson@brpsystems.se
+### Kontakta mig
+*  **E-post:** nalle.johansson@brpsystems.se
