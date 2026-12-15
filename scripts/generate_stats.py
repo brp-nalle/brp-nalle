@@ -63,7 +63,16 @@ def fmt(n):
     return f"{n:,}".replace(",", " ")
 
 
-def build(cc):
+STATS_THEMES = {
+    "light": {"bg": "#ffffff", "border": "#d1d9e0", "title": "#0969da", "label": "#59636e",
+              "value": "#1f2328", "small": "#818b98", "bar": "#2da44e"},
+    "dark": {"bg": "#0d1117", "border": "#3d444d", "title": "#4493f8", "label": "#9198a1",
+             "value": "#f0f6fc", "small": "#656c76", "bar": "#3fb950"},
+}
+
+
+def build(cc, theme="dark"):
+    sc = STATS_THEMES[theme]
     cal = cc["contributionCalendar"]
     days = [d for w in cal["weeks"] for d in w["contributionDays"]]
     total = cal["totalContributions"]
@@ -80,7 +89,7 @@ def build(cc):
     bar_w, gap, x0, base, h = 6, 2.5, 25, 215, 50
     bars = "".join(
         f'<rect x="{x0 + i * (bar_w + gap)}" y="{base - max(2, round(v / peak * h))}" '
-        f'width="{bar_w}" height="{max(2, round(v / peak * h))}" rx="1.5" fill="#7aa2f7" '
+        f'width="{bar_w}" height="{max(2, round(v / peak * h))}" rx="1.5" fill="{sc['bar']}" '
         f'opacity="{0.35 + 0.65 * v / peak:.2f}"/>'
         for i, v in enumerate(weeks)
     )
@@ -106,12 +115,12 @@ def build(cc):
     updated = date.today().isoformat()
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240" role="img" aria-label="GitHub-aktivitet för {USER}: {total} bidrag senaste året">
 <style>
-.t{{font:600 17px 'Segoe UI',Ubuntu,sans-serif;fill:#70a5fd}}
-.l{{font:400 13px 'Segoe UI',Ubuntu,sans-serif;fill:#a9b1d6}}
-.v{{font:600 13px 'Segoe UI',Ubuntu,sans-serif;fill:#bb9af7}}
-.s{{font:400 10px 'Segoe UI',Ubuntu,sans-serif;fill:#565f89}}
+.t{{font:600 17px 'Segoe UI',Ubuntu,sans-serif;fill:{sc['title']}}}
+.l{{font:400 13px 'Segoe UI',Ubuntu,sans-serif;fill:{sc['label']}}}
+.v{{font:600 13px 'Segoe UI',Ubuntu,sans-serif;fill:{sc['value']}}}
+.s{{font:400 10px 'Segoe UI',Ubuntu,sans-serif;fill:{sc['small']}}}
 </style>
-<rect width="500" height="240" rx="6" fill="#1a1b27"/>
+<rect x="0.5" y="0.5" width="499" height="239" rx="6" fill="{sc['bg']}" stroke="{sc['border']}"/>
 <text x="25" y="36" class="t">GitHub-aktivitet – senaste året</text>
 {text}
 <text x="25" y="152" class="s">Bidrag per vecka</text>
@@ -188,8 +197,10 @@ def own_private(token):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cc = fetch()
-    OUT.write_text(build(cc), encoding="utf-8", newline="\n")
-    print(f"Wrote {OUT}")
+    for theme in STATS_THEMES:
+        f = OUT.with_name(f"{OUT.stem}-{theme}.svg")
+        f.write_text(build(cc, theme), encoding="utf-8", newline="\n")
+        print(f"Wrote {f}")
     token = os.environ.get("PROFILE_TOKEN")
     if not token:
         print("No PROFILE_TOKEN: repo cards left as they are")
