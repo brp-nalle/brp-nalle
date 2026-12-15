@@ -19,10 +19,11 @@ jobs:
       - name: Bygg stats.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
         run: python scripts/generate_stats.py stats.svg
       - name: Committa om något ändrats
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats.svg private-light.svg private-dark.svg
+          git add stats.svg card-*.svg
           git diff --cached --quiet || (git commit -m "Uppdatera statistikkort" && git push)

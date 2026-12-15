@@ -130,24 +130,44 @@ LOCK = ("M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 
         "c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z")
 
 
-def private_card(cc, theme):
+def card(theme, owner, name, desc, footer):
     c = THEMES[theme]
-    private = cc["restrictedContributionsCount"]
-    days = [d for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
-    active = sum(1 for d in days if d["contributionCount"] > 0)
     font = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="440" height="116" viewBox="0 0 440 116" role="img" aria-label="brp / privat arbete: {private} bidrag senaste året">
-<rect x="0.5" y="0.5" width="439" height="115" rx="6" fill="{c['bg']}" stroke="{c['border']}"/>
-<path d="{LOCK}" transform="translate(16 17)" fill="{c['fg']}"/>
-<text x="40" y="30" font-family="{font}" font-size="14" font-weight="600" fill="{c['link']}">brp / privat arbete</text>
-<rect x="370.5" y="16.5" width="53" height="19" rx="9.5" fill="none" stroke="{c['border']}"/>
-<text x="397" y="30" font-family="{font}" font-size="12" font-weight="500" fill="{c['badge']}" text-anchor="middle">Private</text>
-<text x="16" y="62" font-family="{font}" font-size="12" fill="{c['fg']}">Kvalitetssäkring och produktarbete i BRP Systems privata repon.</text>
-<circle cx="22" cy="92" r="6" fill="#2da44e"/>
-<text x="34" y="96" font-family="{font}" font-size="12" fill="{c['fg']}">{fmt(private)} bidrag senaste året</text>
-<text x="200" y="96" font-family="{font}" font-size="12" fill="{c['fg']}">{active} aktiva dagar</text>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="330" height="104" viewBox="0 0 330 104" role="img" aria-label="{owner} / {name}: {desc} {footer}">
+<rect x="0.5" y="0.5" width="329" height="103" rx="6" fill="{c['bg']}" stroke="{c['border']}"/>
+<path d="{LOCK}" transform="translate(16 15)" fill="{c['fg']}"/>
+<text x="40" y="28" font-family="{font}" font-size="14" font-weight="600" fill="{c['link']}">{owner} / {name}</text>
+<rect x="260.5" y="14.5" width="53" height="19" rx="9.5" fill="none" stroke="{c['border']}"/>
+<text x="287" y="28" font-family="{font}" font-size="12" font-weight="500" fill="{c['badge']}" text-anchor="middle">Private</text>
+<text x="16" y="56" font-family="{font}" font-size="12" fill="{c['fg']}">{desc}</text>
+<circle cx="22" cy="82" r="6" fill="#2da44e"/>
+<text x="34" y="86" font-family="{font}" font-size="12" fill="{c['fg']}">{footer}</text>
 </svg>
 """
+
+
+def own_private(token):
+    """Commits by USER in the last year per own private repo (needs a token that can read them)."""
+    since = (date.today() - timedelta(days=365)).isoformat() + "T00:00:00Z"
+
+    def get(url):
+        out, page = [], 1
+        while True:
+            req = urllib.request.Request(f"{url}&per_page=100&page={page}",
+                                         headers={"Authorization": f"bearer {token}"})
+            with urllib.request.urlopen(req) as resp:
+                batch = json.loads(resp.read().decode("utf-8"))
+            out += batch
+            if len(batch) < 100:
+                return out
+            page += 1
+
+    repos = [r for r in get("https://api.github.com/user/repos?visibility=private&affiliation=owner")
+             if r["owner"]["login"] == USER]
+    counts = {}
+    for r in repos:
+        counts[r["name"]] = len(get(f"https://api.github.com/repos/{USER}/{r['name']}/commits?author={USER}&since={since}"))
+    return counts
 
 
 if __name__ == "__main__":
@@ -155,7 +175,22 @@ if __name__ == "__main__":
     cc = fetch()
     OUT.write_text(build(cc), encoding="utf-8", newline="\n")
     print(f"Wrote {OUT}")
-    for theme in THEMES:
-        card = OUT.with_name(f"private-{theme}.svg")
-        card.write_text(private_card(cc, theme), encoding="utf-8", newline="\n")
-        print(f"Wrote {card}")
+    token = os.environ.get("PROFILE_TOKEN")
+    if not token:
+        print("No PROFILE_TOKEN: repo cards left as they are")
+        sys.exit(0)
+    own = own_private(token)
+    own_commits = sum(own.values())
+    active = sum(1 for n in own.values() if n)
+    internal = max(0, cc["restrictedContributionsCount"] - own_commits)
+    cards = {
+        "card-brp": ("brp", "internt", "Kvalitetssäkring och produktarbete på BRP Systems.",
+                     f"{fmt(internal)} bidrag senaste året"),
+        "card-own": (USER, "privat", "Mina egna privata projekt.",
+                     f"{active} aktiva repon · {fmt(own_commits)} commits senaste året"),
+    }
+    for stem, args in cards.items():
+        for theme in THEMES:
+            f = OUT.with_name(f"{stem}-{theme}.svg")
+            f.write_text(card(theme, *args), encoding="utf-8", newline="\n")
+            print(f"Wrote {f}")
