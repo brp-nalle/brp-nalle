@@ -14,7 +14,7 @@
 ###  GitHub-aktivitet
 
 <p align="left">
-  <img src="stats.svg" width="500" alt="GitHub-aktivitet senaste året, inklusive privata bidrag" />
+  <img src="stats.svg?v=2" width="500" alt="GitHub-aktivitet senaste året, inklusive privata bidrag" />
 </p>
 
 ---

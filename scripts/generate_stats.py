@@ -95,11 +95,11 @@ def build(cc):
     text = ""
     for i, (label, value) in enumerate(rows):
         col, row = divmod(i, 3)
-        x = 25 + col * 240
+        x = 25 + col * 235
         y = 70 + row * 26
         text += (
             f'<text x="{x}" y="{y}" class="l">{label}</text>'
-            f'<text x="{x + 210}" y="{y}" class="v" text-anchor="end">{value}</text>'
+            f'<text x="{x + 205}" y="{y}" class="v" text-anchor="end">{value}</text>'
         )
 
     updated = date.today().isoformat()
