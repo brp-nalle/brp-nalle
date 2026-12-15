@@ -82,7 +82,8 @@ def build(cc, theme="dark"):
     for d in days:
         per_day[d["weekday"]] += d["contributionCount"]
     best_day = WEEKDAYS[per_day.index(max(per_day))]
-    active_days = sum(1 for d in days if d["contributionCount"] > 0)
+    year = [d for d in days if d["date"] > (date.today() - timedelta(days=365)).isoformat()]
+    active_days = sum(1 for d in year if d["contributionCount"] > 0)
 
     weeks = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]][-52:]
     peak = max(weeks) or 1
@@ -97,7 +98,7 @@ def build(cc, theme="dark"):
     rows = [
         ("Bidrag senaste året", fmt(total)),
         ("varav i privata repon", fmt(private)),
-        ("Aktiva dagar", f"{active_days} av {len(days)}"),
+        ("Aktiva dagar", f"{active_days} av {len(year)}"),
         ("Längsta streak", f"{longest} dagar"),
         ("Nuvarande streak", f"{current} dagar"),
         ("Mest aktiva dag", best_day),
