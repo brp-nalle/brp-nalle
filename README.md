@@ -14,9 +14,9 @@
 ### Repon
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="cards-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="cards-light.svg" />
-  <img src="cards-light.svg" width="672" alt="brp / internt – BRP Systems interna repon, brp-nalle / privat – mina egna privata projekt, och brp-nalle – den här profilen" />
+  <source media="(prefers-color-scheme: dark)" srcset="cards-dark.svg?v=3" />
+  <source media="(prefers-color-scheme: light)" srcset="cards-light.svg?v=3" />
+  <img src="cards-light.svg?v=3" width="672" alt="brp / internt – BRP Systems interna repon, brp-nalle / privat – mina egna privata projekt, och brp-nalle – den här profilen" />
 </picture>
 
 ---
