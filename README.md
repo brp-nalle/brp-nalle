@@ -17,8 +17,7 @@
   <source media="(prefers-color-scheme: dark)" srcset="card-brp-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="card-brp-light.svg" />
   <img src="card-brp-light.svg" width="330" alt="brp / internt – bidrag i BRP Systems interna repon" />
-</picture></a>
-<a href="https://github.com/brp-nalle"><picture>
+</picture></a>&nbsp;<a href="https://github.com/brp-nalle"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="card-own-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="card-own-light.svg" />
   <img src="card-own-light.svg" width="330" alt="brp-nalle / privat – mina egna privata projekt" />
