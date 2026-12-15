@@ -5,7 +5,7 @@
 ---
 
 ### Fokusområden
-* **Kvalitetssäkring & Testning:** 
+* **Kvalitetssäkring & Testning** 
 * **Produktexpertis:** Affärslogik, kundflöden och hur system används i praktiken.
 * **Bryggan mellan team & användare:** Kravanalys, felsökning, fånga upp detaljer innan de blir problem i produktion.
 
