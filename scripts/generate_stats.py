@@ -189,8 +189,13 @@ if __name__ == "__main__":
         "card-own": (USER, "privat", "Mina egna privata projekt.",
                      f"{active} aktiva repon · {fmt(own_commits)} commits senaste året"),
     }
-    for stem, args in cards.items():
-        for theme in THEMES:
-            f = OUT.with_name(f"{stem}-{theme}.svg")
-            f.write_text(card(theme, *args), encoding="utf-8", newline="\n")
-            print(f"Wrote {f}")
+    for theme in THEMES:
+        left = card(theme, *cards["card-brp"])
+        right = card(theme, *cards["card-own"])
+        inner = lambda svg: svg[svg.index(">") + 1:svg.rindex("</svg>")]
+        both = (f'<svg xmlns="http://www.w3.org/2000/svg" width="672" height="104" viewBox="0 0 672 104" '
+                f'role="img" aria-label="brp / internt och {USER} / privat">'
+                f'<g>{inner(left)}</g><g transform="translate(342 0)">{inner(right)}</g></svg>\n')
+        f = OUT.with_name(f"cards-{theme}.svg")
+        f.write_text(both, encoding="utf-8", newline="\n")
+        print(f"Wrote {f}")
