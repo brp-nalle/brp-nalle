@@ -120,7 +120,42 @@ def build(cc):
 """
 
 
+# A card styled like GitHub's pinned-repository card, summing the private work.
+THEMES = {
+    "light": {"bg": "#ffffff", "border": "#d1d9e0", "link": "#0969da", "fg": "#59636e", "badge": "#59636e"},
+    "dark": {"bg": "#0d1117", "border": "#3d444d", "link": "#4493f8", "fg": "#9198a1", "badge": "#9198a1"},
+}
+LOCK = ("M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5"
+        "A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5"
+        "c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z")
+
+
+def private_card(cc, theme):
+    c = THEMES[theme]
+    private = cc["restrictedContributionsCount"]
+    days = [d for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
+    active = sum(1 for d in days if d["contributionCount"] > 0)
+    font = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="440" height="116" viewBox="0 0 440 116" role="img" aria-label="brp / privat arbete: {private} bidrag senaste året">
+<rect x="0.5" y="0.5" width="439" height="115" rx="6" fill="{c['bg']}" stroke="{c['border']}"/>
+<path d="{LOCK}" transform="translate(16 17)" fill="{c['fg']}"/>
+<text x="40" y="30" font-family="{font}" font-size="14" font-weight="600" fill="{c['link']}">brp / privat arbete</text>
+<rect x="370.5" y="16.5" width="53" height="19" rx="9.5" fill="none" stroke="{c['border']}"/>
+<text x="397" y="30" font-family="{font}" font-size="12" font-weight="500" fill="{c['badge']}" text-anchor="middle">Private</text>
+<text x="16" y="62" font-family="{font}" font-size="12" fill="{c['fg']}">Kvalitetssäkring och produktarbete i BRP Systems privata repon.</text>
+<circle cx="22" cy="92" r="6" fill="#2da44e"/>
+<text x="34" y="96" font-family="{font}" font-size="12" fill="{c['fg']}">{fmt(private)} bidrag senaste året</text>
+<text x="200" y="96" font-family="{font}" font-size="12" fill="{c['fg']}">{active} aktiva dagar</text>
+</svg>
+"""
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    OUT.write_text(build(fetch()), encoding="utf-8", newline="\n")
+    cc = fetch()
+    OUT.write_text(build(cc), encoding="utf-8", newline="\n")
     print(f"Wrote {OUT}")
+    for theme in THEMES:
+        card = OUT.with_name(f"private-{theme}.svg")
+        card.write_text(private_card(cc, theme), encoding="utf-8", newline="\n")
+        print(f"Wrote {card}")

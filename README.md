@@ -11,6 +11,15 @@
 
 ---
 
+### Där jag jobbar
+
+<a href="https://github.com/brp">
+  <img src="private-light.svg#gh-light-mode-only" width="440" alt="brp / privat arbete – bidrag i BRP Systems privata repon" />
+  <img src="private-dark.svg#gh-dark-mode-only" width="440" alt="brp / privat arbete – bidrag i BRP Systems privata repon" />
+</a>
+
+---
+
 ### GitHub-aktivitet
 
 <p align="left">
