@@ -2,7 +2,9 @@ name: Uppdatera statistikkort
 
 on:
   schedule:
-    - cron: "17 4 * * *"
+    # 07:00, 13:00 och 17:00 svensk tid. Cron räknar i UTC, så både vinter- och
+    # sommartidens timmar står med; steget "Rätt timme?" släpper bara igenom rätt.
+    - cron: "0 5,6,11,12,15,16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -12,16 +14,30 @@ jobs:
   stats:
     runs-on: ubuntu-latest
     steps:
+      - name: Rätt timme?
+        id: tid
+        run: |
+          h=$(TZ=Europe/Stockholm date +%H)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$h" = "07" ] || [ "$h" = "13" ] || [ "$h" = "17" ]; then
+            echo "kor=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Klockan är $h i Stockholm – hoppar över (fel sommar/vintertid)."
+            echo "kor=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v5
+        if: steps.tid.outputs.kor == 'true'
       - uses: actions/setup-python@v6
+        if: steps.tid.outputs.kor == 'true'
         with:
           python-version: "3.12"
       - name: Bygg stats.svg
+        if: steps.tid.outputs.kor == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
         run: python scripts/generate_stats.py stats.svg
       - name: Committa om något ändrats
+        if: steps.tid.outputs.kor == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
