@@ -2,9 +2,12 @@ name: Uppdatera statistikkort
 
 on:
   schedule:
-    # 07:00, 13:00 och 17:00 svensk tid. Cron räknar i UTC, så både vinter- och
-    # sommartidens timmar står med; steget "Rätt timme?" släpper bara igenom rätt.
-    - cron: "0 5,6,11,12,15,16 * * *"
+    # 07:00, 13:00 och 17:00 svensk tid. Cron räknar i UTC: första raden är
+    # vintertid (UTC+1), andra sommartid (UTC+2). GitHub startar ofta körningar
+    # sent, så steget "Rätt schema?" tittar på vilken rad som utlöste körningen,
+    # inte på klockan när den väl startar.
+    - cron: "0 6,12,16 * * *"
+    - cron: "0 5,11,15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,14 +17,15 @@ jobs:
   stats:
     runs-on: ubuntu-latest
     steps:
-      - name: Rätt timme?
+      - name: Rätt schema?
         id: tid
         run: |
-          h=$(TZ=Europe/Stockholm date +%H)
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$h" = "07" ] || [ "$h" = "13" ] || [ "$h" = "17" ]; then
+          offset=$(TZ=Europe/Stockholm date +%z)
+          if [ "$offset" = "+0100" ]; then avsedd="0 6,12,16 * * *"; else avsedd="0 5,11,15 * * *"; fi
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ github.event.schedule }}" = "$avsedd" ]; then
             echo "kor=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Klockan är $h i Stockholm – hoppar över (fel sommar/vintertid)."
+            echo "Schemat för den andra årstiden ($offset) – hoppar över."
             echo "kor=false" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v5
