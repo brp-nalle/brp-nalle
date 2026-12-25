@@ -8,7 +8,8 @@
 * **Kvalitetssäkring & testning**
 * **Produktexpertis:** Affärslogik, kundflöden och hur system används i praktiken.
 * **Bryggan mellan team & användare:** Kravanalys, felsökning och att fånga upp detaljer innan de blir problem i produktion.
-
+* **Implementation av lagar och föreskrifter:** Rätt skall vara rätt även om det betyder en timme kodning till.
+* **Expert på kassasystem och bakomliggande stödsystem:** Erfarenhet sedan 1988.
 ---
 
 ### Repon
